@@ -15,7 +15,7 @@ permissions:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       artifact-name: ${{ steps.artifact.outputs.name }}
     steps:
@@ -56,7 +56,8 @@ jobs:
           set -euo pipefail
 
           HERE="$(cd "$(dirname "$0")" && pwd -P)"
-          export PATH="$HERE/usr/bin:$PATH"
+          if ! command -v curl >/dev/null 2>&1; then export CURL_CA_BUNDLE="${CURL_CA_BUNDLE:-$HERE/usr/share/ca-certificates/ca-certificates.crt}"; fi
+          export PATH="$PATH:$HERE/usr/bin"
           exec "$HERE/lug-helper.sh" "$@"
           EOF
 
@@ -105,6 +106,8 @@ jobs:
           mkdir -p "$APPDIR/usr/share/metainfo"
           mkdir -p "$APPDIR/usr/share/applications"
           mkdir -p "$APPDIR/lib"
+          mkdir -p "$APPDIR/usr/share/ca-certificates"
+
 
           cp "AppRun" "$APPDIR/"
           cp "org.starcitizen_lug.lug-helper.desktop" "$APPDIR/"
@@ -116,6 +119,7 @@ jobs:
           cp "org.starcitizen_lug.lug-helper.appdata.xml" "$APPDIR/usr/share/metainfo/"
           cp "rsi-launcher.png" "$APPDIR/rsi-launcher.png"
           cp "starcitizen.png" "$APPDIR/starcitizen.png"
+          cp "/etc/ssl/certs/ca-certificates.crt" "$APPDIR/usr/share/ca-certificates/ca-certificates.crt"
 
           ln -sf "lug-helper.png" "$APPDIR/.DirIcon"
           ln -sf "org.starcitizen_lug.lug-helper.appdata.xml" "$APPDIR/usr/share/metainfo/org.starcitizen_lug.lug-helper.metainfo.xml"
