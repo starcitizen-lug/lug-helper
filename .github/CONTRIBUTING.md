@@ -13,7 +13,6 @@ With the above project goals in mind, please consider the following guidelines w
 - Any messages or options presented to the user should be clear and concise.
 - The Helper should not make any changes to the user's system without first asking or notifying the user.
 - Avoid duplicating code. Make use of the existing helper functions. See [Code Structure and Overview](https://github.com/starcitizen-lug/lug-helper/wiki/Code-Structure-and-Overview).
-- Please, **no AI-generated code**.
 
 ### Code Syntax and Formatting Guidelines
 - Match existing code styling and syntax for consistency and legibility.
@@ -22,6 +21,9 @@ With the above project goals in mind, please consider the following guidelines w
 - Where possible, code should be easy to understand by someone moderately competent with shell script.
 - Avoid overly simplified one-liners that are difficult to parse. Break it up.
 - Please comment your code!
+
+### AI Policy
+- Do not submit AI-generated code.
 
 --- 
 ❤️ Many thanks to everyone who has [contributed](https://github.com/starcitizen-lug/lug-helper/graphs/contributors) to the project!
